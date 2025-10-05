@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoodGrocer - Fresh Groceries Delivered</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-green: #1a6b3c;
+            --light-green: #e8f5e9;
+            --dark-green: #0d4a26;
+            --white: #ffffff;
+            --light-gray: #f5f5f5;
+            --dark-gray: #333333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--white);
+            color: var(--dark-gray);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo h1 {
+            color: var(--primary-green);
+            font-size: 28px;
+            margin-left: 10px;
+        }
+
+        .logo img {
+            height: 40px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark-gray);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-green);
+        }
+
+        .cta-button {
+            background-color: var(--primary-green);
+            color: var(--white);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .cta-button:hover {
+            background-color: var(--dark-green);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)),
+                        url('https://images.unsplash.com/photo-1542838132-92c53300491e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 42px;
+            margin-bottom: 20px;
+            color: var(--dark-green);
+        }
+
+        .hero p {
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: var(--dark-gray);
+        }
+        
+        /* Products Section */
+        .products {
+            padding: 60px 0;
+        }
+        
+        .product-slide-container {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-slide {
+            display: flex;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+            gap: 20px;
+            padding-bottom: 15px; /* For box-shadow visibility */
+        }
+        
+        .product-slide::-webkit-scrollbar {
+            display: none; /* Chrome, Safari and Opera */
+        }
+
+        .product-card {
+            border: 3px solid #0d4a26; /* Deep green border */
+            border-radius: 10px;
+            flex: 0 0 220px; /* Fixed width for cards */
+            text-align: center;
+            background: var(--white);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 200px; /* Fixed height for images */
+            object-fit: cover;
+        }
+
+        .product-card p {
+            font-weight: bold;
+            padding: 12px 0;
+            margin: 0;
+            color: var(--dark-green);
+            background-color: var(--light-green);
+        }
+        
+        .slide-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(26, 107, 60, 0.8);
+            border: none;
+            color: var(--white);
+            font-size: 28px;
+            padding: 10px 15px;
+            cursor: pointer;
+            border-radius: 50%;
+            z-index: 10;
+            transition: background-color 0.3s;
+        }
+        
+        .slide-btn:hover {
+            background-color: var(--primary-green);
+        }
+
+        .slide-btn.left {
+            left: 10px;
+        }
+
+        .slide-btn.right {
+            right: 10px;
+        }
+
+        /* Offers Section */
+        .offers {
+            padding: 80px 0;
+            background-color: var(--light-gray);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--dark-green);
+            font-size: 32px;
+        }
+
+        .offers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .offer-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .offer-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .offer-card img {
+            width: 100%;
+            display: block;
+        }
+
+        /* Download Section */
+        .download {
+            padding: 80px 0;
+            background-color: var(--light-green);
+            text-align: center;
+        }
+        
+        .download .section-title {
+            color: #000000;
+        }
+
+        .download-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .download-content p {
+            margin-bottom: 30px;
+            font-size: 18px;
+            color: var(--dark-gray);
+        }
+
+        .app-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .app-button {
+            display: flex;
+            align-items: center;
+            background-color: var(--dark-gray);
+            color: var(--white);
+            padding: 15px 25px;
+            border-radius: 10px;
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+
+        .app-button:hover {
+            transform: scale(1.05);
+        }
+
+        .app-button i {
+            font-size: 30px;
+            margin-right: 10px;
+        }
+
+        .app-button span {
+            text-align: left;
+        }
+
+        .app-button .small {
+            font-size: 12px;
+        }
+
+        .app-button .large {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        /* Contact Form */
+        .contact {
+            padding: 80px 0;
+            background-color: var(--light-green);
+        }
+
+        .contact .section-title {
+            color: #000000;
+        }
+
+        .contact-form {
+            max-width: 700px;
+            margin: 0 auto;
+            background-color: var(--white);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark-gray);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-green);
+        }
+
+        .product-details {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .product-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .product-option {
+            display: flex;
+            align-items: center;
+        }
+
+        .product-option input {
+            margin-right: 10px;
+        }
+
+        /* Store Locator */
+        .store-locator {
+            padding: 40px 0;
+            background-color: var(--dark-green);
+            color: var(--white);
+        }
+
+        .store-locator h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+
+        .store-slider {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+        .store-slides {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .store-slide {
+            min-width: 100%;
+            padding: 20px;
+            background-color: var(--white);
+            color: var(--dark-gray);
+            border-radius: 10px;
+        }
+
+        .store-info {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .store-info h3 {
+            color: var(--primary-green);
+            margin-bottom: 15px;
+        }
+
+        .store-info p {
+            margin-bottom: 10px;
+        }
+
+        .slider-nav {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            background-color: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            margin: 0 5px;
+            cursor: pointer;
+        }
+
+        .slider-dot.active {
+            background-color: var(--white);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-gray);
+            color: var(--white);
+            padding: 40px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-column h3 {
+            color: var(--light-green);
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--light-green);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-icons a {
+            color: var(--white);
+            font-size: 20px;
+            transition: color 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: var(--light-green);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+            }
+
+            nav ul {
+                margin-top: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav ul li {
+                margin: 5px 10px;
+            }
+
+            .hero h2 {
+                font-size: 32px;
+            }
+
+            .contact-form {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <img src="https://i.postimg.cc/9XYnxsqt/IMG-20251005-WA0027.jpg" alt="GoodGrocer Logo">
+                <h1>GoodGrocer</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#offers">Offers</a></li>
+                    <li><a href="#locations">Locations</a></li>
+                    <li><a href="#about">About</a></li>
+                </ul>
+            </nav>
+            <button class="cta-button">Sign In</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2>Fresh Groceries Delivered to Your Doorstep</h2>
+            <p>Experience the convenience of shopping for fresh, high-quality groceries from the comfort of your home. GoodGrocer brings the market to you with our omnichannel approach.</p>
+            <button class="cta-button">Shop Now</button>
+        </div>
+    </section>
+
+    <!-- Featured Products Section -->
+    <section id="products" class="products">
+        <div class="container">
+            <h2 class="section-title">Featured Products</h2>
+            <div class="product-slide-container">
+                <button class="slide-btn left">&#10094;</button>
+                <div class="product-slide">
+                    <div class="product-card">
+                        <img src="https://m.media-amazon.com/images/I/91AZjPQ0meS._SL1500_.jpg" alt="Product 1">
+                        <p>Price: ₹699</p>
+                    </div>
+                    <div class="product-card">
+                        <img src="https://www.bankrate.com/2020/08/01170557/How-to-save-money-on-groceries.jpeg?auto=webp&optimize=high&crop=16:9&width=912" alt="Product 2">
+                        <p>Price: ₹500</p>
+                    </div>
+                    <div class="product-card">
+                        <img src="https://rukminim2.flixcart.com/image/480/640/xif0q/coffee/7/4/0/47-gold-classic-combo-pack-ground-glass-bottle-1-instant-coffee-original-imah7hy7gegsvnwb.jpeg?q=90" alt="Product 3">
+                        <p>Price: ₹599</p>
+                    </div>
+                    <div class="product-card">
+                        <img src="https://images.yourstory.com/cs/wordpress/2018/01/thumsup.jpg?fm=png&auto=format" alt="Product 4">
+                        <p>Price: ₹45</p>
+                    </div>
+                    <div class="product-card">
+                        <img src="https://pbs.twimg.com/media/GLDTDvPXoAA7RL5?format=jpg&name=900x900" alt="Product 5">
+                        <p>Price: ₹1399</p>
+                    </div>
+                </div>
+                <button class="slide-btn right">&#10095;</button>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Offers Section -->
+    <section id="offers" class="offers">
+        <div class="container">
+            <h2 class="section-title">Special Offers</h2>
+            <div class="offers-grid">
+                <div class="offer-card">
+                    <img src="https://i.postimg.cc/7ZkcmDKx/IMG-8741.png" alt="In-Store Deals Offer">
+                </div>
+                <div class="offer-card">
+                    <img src="https://i.postimg.cc/MGZ7prp3/IMG-8742.png" alt="First App Order Offer">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Download Section -->
+    <section class="download">
+        <div class="container">
+            <h2 class="section-title">Download Our App</h2>
+            <div class="download-content">
+                <p>Get exclusive app-only deals, faster checkout, and personalized recommendations. Download the GoodGrocer app today!</p>
+                <div class="app-buttons">
+                    <a href="#" class="app-button">
+                        <i class="fab fa-apple"></i>
+                        <span>
+                            <span class="small">Download on the</span>
+                            <span class="large">App Store</span>
+                        </span>
+                    </a>
+                    <a href="#" class="app-button">
+                        <i class="fab fa-google-play"></i>
+                        <span>
+                            <span class="small">Get it on</span>
+                            <span class="large">Google Play</span>
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section id="about" class="contact">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <div class="contact-form">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" class="form-control" rows="5" required></textarea>
+                    </div>
+
+                    <div class="product-details">
+                        <h3>Product Interests (Optional)</h3>
+                        <p>Let us know which products you're interested in:</p>
+                        <div class="product-options">
+                            <div class="product-option">
+                                <input type="checkbox" id="fresh-produce">
+                                <label for="fresh-produce">Fresh Produce</label>
+                            </div>
+                            <div class="product-option">
+                                <input type="checkbox" id="dairy">
+                                <label for="dairy">Dairy Products</label>
+                            </div>
+                            <div class="product-option">
+                                <input type="checkbox" id="meat">
+                                <label for="meat">Meat & Poultry</label>
+                            </div>
+                            <div class="product-option">
+                                <input type="checkbox" id="bakery">
+                                <label for="bakery">Bakery Items</label>
+                            </div>
+                            <div class="product-option">
+                                <input type="checkbox" id="beverages">
+                                <label for="beverages">Beverages</label>
+                            </div>
+                            <div class="product-option">
+                                <input type="checkbox" id="snacks">
+                                <label for="snacks">Snacks</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="cta-button" style="width: 100%; margin-top: 20px;">Submit</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Store Locator -->
+    <section id="locations" class="store-locator">
+        <div class="container">
+            <h2>Find a Store Near You</h2>
+            <div class="store-slider">
+                <div class="store-slides">
+                    <div class="store-slide">
+                        <div class="store-info">
+                            <h3>GoodGrocer Downtown</h3>
+                            <p>123 Main Street, Downtown</p>
+                            <p>Open: 7:00 AM - 10:00 PM</p>
+                            <p>Phone: (555) 123-4567</p>
+                            <button class="cta-button" style="margin-top: 15px;">Get Directions</button>
+                        </div>
+                    </div>
+                    <div class="store-slide">
+                        <div class="store-info">
+                            <h3>GoodGrocer Westside</h3>
+                            <p>456 Oak Avenue, Westside</p>
+                            <p>Open: 6:00 AM - 11:00 PM</p>
+                            <p>Phone: (555) 987-6543</p>
+                            <button class="cta-button" style="margin-top: 15px;">Get Directions</button>
+                        </div>
+                    </div>
+                    <div class="store-slide">
+                        <div class="store-info">
+                            <h3>GoodGrocer East End</h3>
+                            <p>789 Pine Road, East End</p>
+                            <p>Open: 8:00 AM - 9:00 PM</p>
+                            <p>Phone: (555) 456-7890</p>
+                            <button class="cta-button" style="margin-top: 15px;">Get Directions</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="slider-nav">
+                    <div class="slider-dot active"></div>
+                    <div class="slider-dot"></div>
+                    <div class="slider-dot"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>GoodGrocer</h3>
+                    <p>Your trusted partner for fresh groceries delivered to your doorstep. Quality, convenience, and savings all in one place.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#products">Products</a></li>
+                        <li><a href="#offers">Offers</a></li>
+                        <li><a href="#locations">Store Locator</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Customer Service</h3>
+                    <ul>
+                        <li><a href="#about">Contact Us</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Delivery Information</a></li>
+                        <li><a href="#">Returns & Refunds</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Grocery Street, City</li>
+                        <li><i class="fas fa-phone"></i> (555) 123-4567</li>
+                        <li><i class="fas fa-envelope"></i> info@goodgrocer.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 GoodGrocer. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Store Locator Slider
+            const storeSlides = document.querySelector('.store-slides');
+            const storeDots = document.querySelectorAll('.slider-dot');
+            let currentStoreSlide = 0;
+
+            function showStoreSlide(n) {
+                if (storeSlides) {
+                    storeSlides.style.transform = `translateX(-${n * 100}%)`;
+                    storeDots.forEach(dot => dot.classList.remove('active'));
+                    if (storeDots[n]) {
+                        storeDots[n].classList.add('active');
+                    }
+                    currentStoreSlide = n;
+                }
+            }
+
+            storeDots.forEach((dot, index) => {
+                dot.addEventListener('click', () => {
+                    showStoreSlide(index);
+                });
+            });
+
+            if (storeDots.length > 0) {
+                setInterval(() => {
+                    currentStoreSlide = (currentStoreSlide + 1) % storeDots.length;
+                    showStoreSlide(currentStoreSlide);
+                }, 5000);
+            }
+            
+            // Product Slider
+            const productSlide = document.querySelector('.product-slide');
+            const productBtnLeft = document.querySelector('.products .slide-btn.left');
+            const productBtnRight = document.querySelector('.products .slide-btn.right');
+            
+            if (productSlide) {
+                const scrollStep = 240; // Card width (220) + gap (20)
+
+                productBtnRight.addEventListener('click', () => {
+                    productSlide.scrollBy({ left: scrollStep, behavior: 'smooth' });
+                });
+
+                productBtnLeft.addEventListener('click', () => {
+                    productSlide.scrollBy({ left: -scrollStep, behavior: 'smooth' });
+                });
+            }
+
+            // Contact form submission
+            const contactForm = document.getElementById('contactForm');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('Thank you for your message! We will get back to you soon.');
+                    contactForm.reset();
+                });
+            }
+        });
+    </script>
+</body>
+</html>
+
